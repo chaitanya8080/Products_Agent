@@ -1,0 +1,20 @@
+# requirements.txt
+# WHAT:  list of exact package versions this project needs
+# WHY:   pinning versions avoids "works on my machine" breakage when LangChain/OpenAI release updates
+# LEARN: pip install -r requirements.txt reads this file and installs every line
+
+# --- Core ---
+langchain==0.3.7              # orchestration framework: chains together LLM + DB + prompts
+langchain-community==0.3.7    # community integrations, includes Neo4jGraph and Neo4jVector
+langchain-openai==0.2.9       # LangChain wrapper around OpenAI's chat + embedding models
+langchain-core==0.3.15        # base classes (PromptTemplate, etc.) shared by all LangChain packages
+neo4j==5.25.0                 # official Neo4j Python driver -> lets Python run Cypher queries
+openai==1.54.0                # official OpenAI SDK -> used directly for embeddings
+python-dotenv==1.0.1          # loads variables from .env into os.environ
+
+# --- Testing ---
+pytest==8.3.3                 # test runner -> finds and executes test_*.py files
+pytest-mock==3.14.0           # adds the `mocker` fixture for faking objects in tests
+
+# --- Optional: local LLM alternative ---
+# ollama==0.3.3                # uncomment if you want a free local LLM instead of OpenAI
